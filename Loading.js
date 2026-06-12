@@ -5,7 +5,8 @@ export class Loading extends Phaser.Scene {
 
     // A função init recebe os dados passados pela cena anterior
     init(data) {
-        // Se ninguém avisar para onde ir, o padrão é ir para o Hub_Central
+        // Guarda o pacote inteiro de dados que veio da cena anterior
+        this.pacoteDeDados = data; 
         this.proximoEstado = data.destino || 'HubCentral';
     }
 
@@ -45,10 +46,9 @@ export class Loading extends Phaser.Scene {
     }
 
     create() {
-        // Quando o preload termina (100%), o Phaser roda o create automaticamente.
-        // Aqui limpamos a memória visual e chamamos a próxima fase!
         this.time.delayedCall(500, () => {
-            this.scene.start(this.proximoEstado);
+            // Agora sim! Ele abre a próxima cena e entrega a encomenda inteira
+            this.scene.start(this.proximoEstado, this.pacoteDeDados);
         });
     }
 }

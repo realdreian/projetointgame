@@ -7,8 +7,8 @@ import { ExploracaoCombate } from './ExploracaoCombate.js';
 
 const config = {
     type: Phaser.AUTO,
-    width: 800,
-    height: 600,
+    width: 1920,
+    height: 920,
     backgroundColor: '#0a0a0a',
     physics: { default: 'arcade', arcade: { gravity: { y: 0 } } },
     // A ordem aqui não dita quem roda primeiro (o Phaser pega a primeira da lista), 
